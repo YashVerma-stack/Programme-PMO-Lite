@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>1:1 capacity by ISO week</h2>
+<p class="muted">Requested hours plus booked hours are compared with the faculty member's weekly 1:1 capacity.</p>
+<div class="table-wrap"><table><tr><th>Faculty</th><th>Week</th><th>Requested</th><th>Booked</th><th>Total</th><th>Capacity</th><th>Result</th></tr>
+{% for c in rows %}<tr><td>{{ c.faculty_id }}</td><td>{{ c.week }}</td><td>{{ c.requested }}</td><td>{{ c.booked }}</td><td>{{ c.total }}</td><td>{{ c.capacity }}</td>
+<td>{% if c.over %}<span class="tag Red">OVERLOADED</span>{% else %}<span class="tag Green">ok</span>{% endif %}</td></tr>{% endfor %}</table></div>
+{% if user.role == 'faculty' %}<h3>My sessions</h3>{% set rows = sessions %}{% include "_sessions.html" %}
+{% else %}<div class="pills"><a href="/sessions">See the sessions in the Calendar</a><a href="/actions">This week's actions</a></div>{% endif %}
+{% endblock %}

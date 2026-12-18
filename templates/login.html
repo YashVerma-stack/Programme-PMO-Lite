@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Choose a demo user</h2>
+<p class="muted">Demo only: no passwords. Each role sees only what it needs. All data is synthetic.</p>
+<ul class="users">{% for uid, u in users.items() %}<li><a href="/login/{{ uid }}"><b>{{ u.name }}</b><br><span class="muted">Role: {{ u.role }}</span></a></li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,7 @@
+<div class="table-wrap"><table><tr><th>ID</th><th>Programme</th><th>Date</th><th>Time</th><th>City / mode</th><th>Faculty</th><th>Attendance (actual / expected)</th><th>Checks</th></tr>
+{% for s in rows %}<tr><td>{{ s.session_id }}</td>
+<td>{% if user.role in ('pm', 'coordinator') and not s.blocked %}<a href="/programme/{{ s.programme_id }}">{{ s.programme_id }}</a>{% else %}{{ s.programme_id }}{% endif %}</td>
+<td>{{ s.date or s.date_raw }}{% if s.date %} {{ s.date.strftime('%a') }}{% endif %}{% if s.corrected %}<br><span class="muted">corrected: {{ s.corrected }}</span>{% endif %}</td>
+<td>{{ s.start_time }}-{{ s.end_time }}</td><td>{{ s.city }} / {{ s.mode }}</td><td>{{ s.faculty_id }}</td>
+<td>{{ s.actual if s.actual is not none else '-' }} / {{ s.expected }}</td>
+<td class="flag">{% if s.blocked %}BLOCKED: programme {{ s.programme_id }} not found. Not used in any check.{% else %}{{ s.flags | join('; ') }}{% endif %}</td></tr>{% endfor %}</table></div>

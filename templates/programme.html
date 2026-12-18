@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<div class="crumbs">{% if user.role == 'pm' %}<a href="/portfolio">&larr; Portfolio</a> &rsaquo; {% endif %}{{ pid }}</div>
+<h2>{{ pid }} {{ p.sector }}, {{ p.city }} <span class="tag {{ p.rag }}">{{ p.rag }}</span></h2>
+<div class="facts"><span><b>Sponsor:</b> {{ p.sponsor }}</span><span><b>Budget:</b> USD {{ '{:,}'.format(p.budget_usd | int) }}</span><span><b>Weekend:</b> {{ p.weekend }}</span><span><b>Target:</b> {{ p.target_outcomes }}</span></div>
+{% if p.rag_reasons %}<div class="card"><b>Why {{ p.rag }}:</b> {{ p.rag_reasons | join('; ') }}</div>{% endif %}
+<div class="pills"><a href="#milestones">Milestones</a><a href="#sessions">Sessions</a><a href="#attendance">Attendance</a><a href="#raid">Risks</a>
+ <a href="/sessions">Full calendar</a><a href="/raid">Full risk log</a>{% if user.role == 'pm' %}<a href="/sponsor/{{ pid }}">Sponsor view</a>{% endif %}</div>
+
+<h3>Weekly status note</h3>
+{% if note %}<div class="draft {{ 'approved' if note.status == 'Approved' }}"><span class="tag {{ note.status }}">{{ 'DRAFT' if note.status == 'Draft' else 'APPROVED' }}</span> source: {{ note.source }} · made by {{ note.made_by }} at {{ note.made_at }}<br>
+ {% if note.status == 'Approved' %}Approved by {{ note.approved_by }} at {{ note.approved_at }}{% else %}Not approved yet. A programme manager must approve it before the sponsor sees it.{% endif %}
+ <p>{{ note.text }}</p></div>{% else %}<p class="muted">No note yet.</p>{% endif %}
+{% if user.role == 'pm' %}
+ {% if not p.ai_on %}<p class="muted">AI is off for this programme (client request). The note is built from rules.</p>{% endif %}
+ <form class="inline" method="post" action="/programme/{{ pid }}/note"><button>Make a draft note</button></form>
+ {% if note and note.status == 'Draft' %}<form class="inline" method="post" action="/programme/{{ pid }}/approve"><button>Approve as {{ user.name }}</button></form>{% endif %}
+{% endif %}
+
+<h3 id="milestones">Milestones</h3>{% include "_milestones.html" %}
+<h3 id="sessions">Sessions</h3>{% set rows = sessions %}{% include "_sessions.html" %}
+<h3 id="attendance">Attendance trend (sessions already held)</h3>
+<div class="table-wrap"><table><tr><th>Session</th><th>Date</th><th>Actual</th><th>Expected</th><th>%</th></tr>
+{% for sid, dt, act, exp, pct in trend %}<tr><td>{{ sid }}</td><td>{{ dt }}</td><td>{{ act }}</td><td>{{ exp }}</td><td>{{ pct }}%
+ <span style="display:inline-block;background:#2a6f97;border-radius:4px;height:8px;width:{{ [pct, 100] | min }}px"></span></td></tr>{% endfor %}</table></div>
+<h3 id="raid">Risks (RAID)</h3>{% set rows = raid %}{% include "_raid.html" %}
+{% endblock %}

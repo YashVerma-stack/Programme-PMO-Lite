@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h2>Not available</h2><p>Your role cannot open this page (or it does not exist).</p>
+{% if user %}<div class="pills"><a href="/">&larr; Back to my home page</a><a href="/logout">Switch user</a></div>{% endif %}
+{% endblock %}

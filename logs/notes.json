@@ -1,0 +1,29 @@
+{
+  "P1": {
+    "text": "P1 BFSI (Dubai) is Amber as of 2027-02-15. Why: M03 Module 1 delivered is forecast 3 working days late; R001 (Medium) is overdue by 5 days. 3 RAID items are open, 1 overdue. 4 sessions have calendar flags. Needed from sponsor: A003 Sponsor to nominate 3 executive-committee mentors.",
+    "source": "Rules (no AI)",
+    "status": "Approved",
+    "made_by": "Priya, Programme manager",
+    "made_at": "2026-12-18 16:06",
+    "approved_by": "Priya, Programme manager",
+    "approved_at": "2026-12-18 16:06"
+  },
+  "P2": {
+    "text": "P2 Energy (Abu Dhabi) is Red as of 2027-02-15. Why: M11 Module 1 delivered is forecast 6 working days late; I004 (High) is overdue by 10 days; A005 (High) is overdue by 6 days. 3 RAID items are open, 2 overdue. 3 sessions have calendar flags. Needed from sponsor: A006 Sponsor to approve site access for faculty.",
+    "source": "Rules (no AI)",
+    "status": "Approved",
+    "made_by": "Priya, Programme manager",
+    "made_at": "2026-12-18 16:16",
+    "approved_by": "Priya, Programme manager",
+    "approved_at": "2026-12-18 16:16"
+  },
+  "P3": {
+    "text": "P3 Defence (Riyadh) is Amber as of 2027-02-15. Why: A008 (Medium) is overdue by 3 days. 2 RAID items are open, 1 overdue. 3 sessions have calendar flags. Needed from sponsor: A008 Sponsor to sign data-handling agreement.",
+    "source": "Rules (no AI)",
+    "status": "Approved",
+    "made_by": "Priya, Programme manager",
+    "made_at": "2026-12-18 13:22",
+    "approved_by": "Priya, Programme manager",
+    "approved_at": "2026-12-18 13:22"
+  }
+}

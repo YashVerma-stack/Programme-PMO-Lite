@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>Working-day calculator</h2>
+<div class="card"><form class="form-row">Country <select name="country"><option {{ 'selected' if country=='UAE' }}>UAE</option><option {{ 'selected' if country=='KSA' }}>KSA</option></select>
+Start <input name="start" value="{{ start }}"> Working days <input name="days" type="number" value="{{ days }}" style="width:70px"> <button>Calculate</button></form>
+{% if result %}<p><b>{{ result }}</b></p>{% endif %}</div>
+<p class="muted">UAE weekend is Saturday-Sunday, Saudi Arabia is Friday-Saturday. Days with "No sessions" in the calendar file are skipped too.</p>
+<div class="pills"><a href="/sessions">See the Calendar</a></div>
+{% endblock %}

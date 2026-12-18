@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>Session calendar with checks</h2>
+<p class="muted">Checks: country weekend, calendar exceptions, faculty in two places on one day, faculty clearance, attendance above expected, missing attendance.</p>
+{% include "_sessions.html" %}
+<h3>Calendar exceptions used</h3>
+<div class="table-wrap"><table><tr><th>From</th><th>To</th><th>Country</th><th>Name</th><th>Rule</th></tr>
+{% for e in exceptions %}<tr><td>{{ e.date_from }}</td><td>{{ e.date_to }}</td><td>{{ e.country }}</td><td>{{ e.name }}</td><td>{{ e.rule }}</td></tr>{% endfor %}</table></div>
+<div class="pills"><a href="/workdays">Working-day calculator</a>{% if user.role == 'pm' %}<a href="/capacity">1:1 capacity</a>{% endif %}</div>
+{% endblock %}

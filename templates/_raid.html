@@ -1,0 +1,5 @@
+<div class="table-wrap"><table><tr><th>ID</th><th>Programme</th><th>Type</th><th>Description</th><th>Owner</th><th>Priority</th><th>Due</th><th>Status</th><th>Flags</th></tr>
+{% for x in rows %}<tr><td>{{ x.item_id }}</td>
+<td>{% if user.role in ('pm', 'coordinator') %}<a href="/programme/{{ x.programme_id }}">{{ x.programme_id }}</a>{% else %}{{ x.programme_id }}{% endif %}</td>
+<td>{{ x.type }}</td><td>{{ x.description }}</td>
+<td>{{ x.owner or '-' }}</td><td>{{ x.priority or '-' }}</td><td>{{ x.due }}</td><td>{{ x.status }}</td><td class="flag">{{ x.flags | join('; ') }}</td></tr>{% endfor %}</table></div>

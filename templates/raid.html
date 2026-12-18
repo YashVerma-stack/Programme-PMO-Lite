@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h2>Risks (RAID log)</h2>
+<p class="muted">Risks, assumptions, issues and dependencies. Click a programme code to open it.</p>
+<h3>Sponsor actions</h3>
+{% set all_rows = rows %}{% set rows = all_rows | selectattr('sponsor_action') | list %}{% include "_raid.html" %}
+<h3>All items</h3>{% set rows = all_rows %}{% include "_raid.html" %}
+{% endblock %}

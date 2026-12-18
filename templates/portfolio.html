@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h2>Portfolio</h2>
+<p class="muted">Click a programme to see its milestones, sessions, risks and status note.</p>
+<div class="table-wrap"><table><tr><th>Programme</th><th>Sponsor</th><th>Dates</th><th>AI</th><th>Status</th><th>Why</th></tr>
+{% for p in d.programmes.values() %}<tr><td><a href="/programme/{{ p.programme_id }}"><b>{{ p.programme_id }}</b> {{ p.sector }}, {{ p.city }}</a></td>
+<td>{{ p.sponsor }}</td><td>{{ p.start_date }} to {{ p.end_date }}</td><td>{{ 'On' if p.ai_on else 'Off (client request)' }}</td>
+<td><span class="tag {{ p.rag }}">{{ p.rag }}</span></td><td>{{ p.rag_reasons | join('; ') or 'Nothing late or overdue' }}</td></tr>{% endfor %}</table></div>
+<div class="card"><b>RAG rules</b> (slip counted in working days, using each country's weekend and no-session days)
+<ul><li><b>Red:</b> any open milestone forecast more than 5 working days late, or any High item overdue.</li>
+<li><b>Amber:</b> a slip of 1 to 5 working days, or any Medium item overdue.</li><li><b>Green:</b> otherwise.</li></ul>
+<span class="muted">Overdue = not closed and due before {{ as_of }}. Finished milestones are not counted. Data problems are on the <a href="/data-checks">Bad rows page</a>.</span></div>
+{% endblock %}

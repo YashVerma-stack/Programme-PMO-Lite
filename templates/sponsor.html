@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+{% if user.role == 'pm' %}<div class="crumbs"><a href="/portfolio">Portfolio</a> &rsaquo; <a href="/programme/{{ pid }}">{{ pid }}</a> &rsaquo; Sponsor view</div>{% endif %}
+<h2>{{ p.sector }}, {{ p.city }} <span class="tag {{ p.rag }}">{{ p.rag }}</span></h2>
+<p class="muted">Status as of {{ as_of }} · Sponsor: {{ p.sponsor }}</p>
+<div class="card"><b>Why {{ p.rag }}:</b> {{ p.rag_reasons | join('; ') or 'Nothing is late or overdue.' }}</div>
+{% if note %}<div class="draft {{ 'approved' if note.status == 'Approved' }}"><span class="tag {{ note.status }}">{{ 'DRAFT' if note.status == 'Draft' else 'APPROVED' }}</span> {{ note.source }}
+ {% if note.status == 'Approved' %}· approved by {{ note.approved_by }} at {{ note.approved_at }}{% else %}· not approved yet{% endif %}<p>{{ note.text }}</p></div>{% endif %}
+<h3>What we need from you</h3>
+<div class="table-wrap"><table><tr><th>ID</th><th>Action</th><th>Due</th><th>Status</th></tr>
+{% for x in sponsor_actions %}<tr><td>{{ x.item_id }}</td><td>{{ x.description }}</td><td>{{ x.due }}</td><td>{% if x.overdue %}<span class="tag Red">OVERDUE</span>{% else %}{{ x.status }}{% endif %}</td></tr>{% endfor %}</table></div>
+<h3>Next milestones</h3>
+<div class="table-wrap"><table><tr><th>Milestone</th><th>Plan</th><th>Forecast</th></tr>
+{% for m in milestones %}<tr><td>{{ m.milestone }}</td><td>{{ m.plan }}</td><td>{{ m.forecast }}</td></tr>{% endfor %}</table></div>
+<button onclick="window.print()">Print / save as PDF</button>
+{% endblock %}

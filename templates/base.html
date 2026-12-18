@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Programme PMO Lite{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+{% set path = request.url.path %}
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="/">Programme PMO Lite</a>
+{% if user %}
+<nav class="links">
+ {% if user.role == 'pm' %}
+  <a href="/portfolio" class="{{ 'active' if path == '/portfolio' or path.startswith('/programme') or path.startswith('/sponsor') }}">Portfolio</a>
+  <a href="/actions" class="{{ 'active' if path == '/actions' }}">This week</a>
+  <a href="/sessions" class="{{ 'active' if path == '/sessions' }}">Calendar</a>
+  <a href="/capacity" class="{{ 'active' if path == '/capacity' }}">1:1 capacity</a>
+  <a href="/raid" class="{{ 'active' if path == '/raid' }}">Risks</a>
+  <a href="/data-checks" class="{{ 'active' if path == '/data-checks' }}">Bad rows</a>
+  <a href="/workdays" class="{{ 'active' if path == '/workdays' }}">Working days</a>
+  <a href="/ai-log" class="{{ 'active' if path == '/ai-log' }}">AI log</a>
+ {% elif user.role == 'coordinator' %}
+  <a href="/programme/{{ user.programme }}" class="{{ 'active' if path.startswith('/programme') }}">My programme</a>
+  <a href="/sessions" class="{{ 'active' if path == '/sessions' }}">Calendar</a>
+  <a href="/raid" class="{{ 'active' if path == '/raid' }}">Risks</a>
+  <a href="/workdays" class="{{ 'active' if path == '/workdays' }}">Working days</a>
+ {% elif user.role == 'sponsor' %}
+  <a href="/sponsor/{{ user.programme }}" class="{{ 'active' if path.startswith('/sponsor') }}">My programme</a>
+ {% elif user.role == 'faculty' %}
+  <a href="/capacity" class="{{ 'active' if path == '/capacity' }}">My sessions and 1:1 load</a>
+ {% endif %}
+</nav>
+<div class="who">{{ user.name }} ({{ user.role }}) · as of {{ as_of }} · <a href="/logout">Switch user</a></div>
+{% endif %}
+</div></header>
+<main>{% block body %}{% endblock %}</main>
+</body></html>

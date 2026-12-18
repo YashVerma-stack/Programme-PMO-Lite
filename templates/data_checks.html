@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>Data checks: bad rows</h2>
+<p>{{ issues | length }} findings. Nothing is hidden. Handling: <b>Block</b> = row not used; <b>Correct</b> = fixed with a note; <b>Flag</b> = used but marked; <b>Note</b> = accepted.
+ Also saved in logs/data_issues_log.md.</p>
+<div class="table-wrap"><table><tr><th>File</th><th>Row</th><th>Problem</th><th>What the tool does</th></tr>
+{% for i in issues %}<tr><td>{{ i.file }}</td><td>{{ i.row }}</td><td>{{ i.problem }}</td><td>{{ i.severity }}: {{ i.handling }}</td></tr>{% endfor %}</table></div>
+<div class="pills"><a href="/portfolio">&larr; Portfolio</a><a href="/sessions">Calendar</a><a href="/raid">Risks</a></div>
+{% endblock %}

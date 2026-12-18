@@ -1,0 +1,3 @@
+<div class="table-wrap"><table><tr><th>ID</th><th>Milestone</th><th>Plan</th><th>Forecast</th><th>Actual</th><th>Slip (working days)</th><th>State</th><th>Checks</th></tr>
+{% for m in milestones %}<tr><td>{{ m.milestone_id }}</td><td>{{ m.milestone }}</td><td>{{ m.plan }}</td><td>{{ m.forecast }}</td>
+<td>{{ m.actual or '' }}</td><td>{{ m.slip }}</td><td>{{ m.state }}</td><td class="flag">{{ m.flags | join('; ') }}</td></tr>{% endfor %}</table></div>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h2>AI log</h2>
+<p class="muted">AI is <b>{{ 'ON' if ai_on else 'OFF' }}</b> for this run. AI only drafts a status note; a person must approve it. Nothing is hidden: every use and every skip is recorded.</p>
+
+<h3>When the tool used or skipped AI</h3>
+<div class="table-wrap"><table><tr><th>Time</th><th>Programme</th><th>User</th><th>Model</th><th>What happened</th></tr>
+{% for c in calls %}<tr><td>{{ c.time }}</td><td><a href="/programme/{{ c.programme }}">{{ c.programme }}</a></td><td>{{ c.user }}</td><td>{{ c.model }}</td><td>{{ c.what }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No notes have been made yet. Make a draft note on a programme page and it will appear here (also saved in logs/ai_calls_log.csv).</td></tr>{% endfor %}</table></div>
+
+<h3>How AI was used to build this tool</h3>
+<div class="table-wrap"><table><tr><th>#</th><th>What was delegated</th><th>What was checked</th><th>Result</th></tr>
+{% for r in build_rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>{% endfor %}</table></div>
+<p class="muted">Full text: AI_LOG.md.</p>
+<div class="pills"><a href="/portfolio">&larr; Portfolio</a></div>
+{% endblock %}

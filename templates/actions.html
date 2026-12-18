@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>What needs action this week (all programmes)</h2>
+<p class="muted">Most urgent first. Built from the checks, as of {{ as_of }}.</p>
+<div class="table-wrap"><table><tr><th>Urgency</th><th>Programme</th><th>What</th><th>Kind</th></tr>
+{% for u, prog, text, kind in items %}<tr>
+<td><span class="tag {{ 'Red' if u == 1 else ('Amber' if u == 2 else 'grey') }}">{{ 'High' if u == 1 else ('Medium' if u == 2 else 'Low') }}</span></td>
+<td>{% if prog %}<a href="/programme/{{ prog }}">{{ prog }}</a>{% else %}-{% endif %}</td><td>{{ text }}</td><td>{{ kind }}</td></tr>{% endfor %}</table></div>
+<div class="pills"><a href="/portfolio">&larr; Portfolio</a><a href="/raid">Open the Risks page</a><a href="/sessions">Open the Calendar</a><a href="/capacity">Open 1:1 capacity</a></div>
+{% endblock %}
