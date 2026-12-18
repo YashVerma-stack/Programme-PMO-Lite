@@ -80,4 +80,4 @@ Off by default. Never used for P3 (AI off). Notes made this way show "AI (TEST-O
 | Data issues log | Done | `logs/data_issues_log.md` |
 | AI log with 3-5 entries, one real AI error | Done (4 entries, incl. the SE33 / F02 error) | `AI_LOG.md` |
 | Partner memo (one page) | Draft written, please read and edit | `PARTNER_MEMO.md` |
-| Send to jyoti@whitespaces.com with "Tool C" and your name | **Yours to do** | |
+
